@@ -6,7 +6,7 @@ application up and running.
 This particular repo is, however, for testing a particular use case only - so not much here!
 
 ** Adding Album Resource**
-√ lexxybug % rails g scaffold album ancestry ancestry_depth:integer cover_photo_id:integer created_at:datetime external_id:integer header_format header_html:text hidden_to_public:boolean position:integer slug tenant_id:integer title updated_at:datetime view_type
+√ lexxybug % rails g scaffold album ancestry ancestry_depth:integer cover_photo_id:integer external_id:integer header_format header_html:text hidden_to_public:boolean position:integer slug tenant_id:integer title view_type
       invoke  active_record
       create    db/migrate/20260128114807_create_albums.rb
       create    app/models/album.rb
