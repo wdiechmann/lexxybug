@@ -1,0 +1,58 @@
+<div id="<%= dom_id album %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Ancestry:</strong>
+    <%= album.ancestry %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Ancestry depth:</strong>
+    <%= album.ancestry_depth %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Cover photo:</strong>
+    <%= album.cover_photo_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Created at:</strong>
+    <%= album.created_at %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">External:</strong>
+    <%= album.external_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Header format:</strong>
+    <%= album.header_format %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Header html:</strong>
+    <%= album.header_html %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Hidden to public:</strong>
+    <%= album.hidden_to_public? ? "Yes" : "No" %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Position:</strong>
+    <%= album.position %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Slug:</strong>
+    <%= album.slug %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Tenant:</strong>
+    <%= album.tenant_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Title:</strong>
+    <%= album.title %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Updated at:</strong>
+    <%= album.updated_at %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">View type:</strong>
+    <%= album.view_type %>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  ancestry: MyString
+  ancestry_depth: 1
+  cover_photo_id: 1
+  created_at: 2026-01-28 12:48:07
+  external_id: 1
+  header_format: MyString
+  header_html: MyText
+  hidden_to_public: false
+  position: 1
+  slug: MyString
+  tenant_id: 1
+  title: MyString
+  updated_at: 2026-01-28 12:48:07
+  view_type: MyString
+
+two:
+  ancestry: MyString
+  ancestry_depth: 1
+  cover_photo_id: 1
+  created_at: 2026-01-28 12:48:07
+  external_id: 1
+  header_format: MyString
+  header_html: MyText
+  hidden_to_public: false
+  position: 1
+  slug: MyString
+  tenant_id: 1
+  title: MyString
+  updated_at: 2026-01-28 12:48:07
+  view_type: MyString

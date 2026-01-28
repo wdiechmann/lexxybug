@@ -5,6 +5,39 @@ application up and running.
 
 This particular repo is, however, for testing a particular use case only - so not much here!
 
+** Adding Album Resource**
+√ lexxybug % rails g scaffold album ancestry ancestry_depth:integer cover_photo_id:integer created_at:datetime external_id:integer header_format header_html:text hidden_to_public:boolean position:integer slug tenant_id:integer title updated_at:datetime view_type
+      invoke  active_record
+      create    db/migrate/20260128114807_create_albums.rb
+      create    app/models/album.rb
+      invoke    test_unit
+      create      test/models/album_test.rb
+      create      test/fixtures/albums.yml
+      invoke  resource_route
+       route    resources :albums
+      invoke  scaffold_controller
+      create    app/controllers/albums_controller.rb
+      invoke    tailwindcss
+      create      app/views/albums
+      create      app/views/albums/index.html.erb
+      create      app/views/albums/edit.html.erb
+      create      app/views/albums/show.html.erb
+      create      app/views/albums/new.html.erb
+      create      app/views/albums/_form.html.erb
+      create      app/views/albums/_album.html.erb
+      invoke    resource_route
+      invoke    test_unit
+      create      test/controllers/albums_controller_test.rb
+      create      test/system/albums_test.rb
+        gsub      test/system/albums_test.rb
+      invoke    helper
+      create      app/helpers/albums_helper.rb
+      invoke      test_unit
+      invoke    jbuilder
+      create      app/views/albums/index.json.jbuilder
+      create      app/views/albums/show.json.jbuilder
+      create      app/views/albums/_album.json.jbuilder
+
 ** Basic Installation **
 √ src % rails new lexxybug -c tailwindcss
 Expected '--css' to be one of tailwind, bootstrap, bulma, postcss, sass; got tailwindcss
