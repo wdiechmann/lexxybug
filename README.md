@@ -5,6 +5,37 @@ application up and running.
 
 This particular repo is, however, for testing a particular use case only - so not much here!
 
+## Adding Photo Resource**
+√ albums % rails g scaffold Photo album:references by_line:string copyright_reference:string date_description:string external_id:integer photographer_id:integer position:integer published_at:datetime published_by_id:integer source_filename:string title:string 
+      invoke  active_record
+      create    db/migrate/20260128123108_create_photos.rb
+      create    app/models/photo.rb
+      invoke    test_unit
+      create      test/models/photo_test.rb
+      create      test/fixtures/photos.yml
+      invoke  resource_route
+       route    resources :photos
+      invoke  scaffold_controller
+      create    app/controllers/photos_controller.rb
+      invoke    tailwindcss
+      create      app/views/photos
+      create      app/views/photos/index.html.erb
+      create      app/views/photos/edit.html.erb
+      create      app/views/photos/show.html.erb
+      create      app/views/photos/new.html.erb
+      create      app/views/photos/_form.html.erb
+      create      app/views/photos/_photo.html.erb
+      invoke    resource_route
+      invoke    test_unit
+      create      test/controllers/photos_controller_test.rb
+      invoke    helper
+      create      app/helpers/photos_helper.rb
+      invoke      test_unit
+      invoke    jbuilder
+      create      app/views/photos/index.json.jbuilder
+      create      app/views/photos/show.json.jbuilder
+      create      app/views/photos/_photo.json.jbuilder
+      
 ** Adding Album Resource**
 √ lexxybug % rails g scaffold album ancestry ancestry_depth:integer cover_photo_id:integer external_id:integer header_format header_html:text hidden_to_public:boolean position:integer slug tenant_id:integer title view_type
       invoke  active_record

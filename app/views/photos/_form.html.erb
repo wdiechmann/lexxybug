@@ -1,0 +1,72 @@
+<%= form_with(model: photo, class: "contents") do |form| %>
+  <% if photo.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(photo.errors.count, "error") %> prohibited this photo from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% photo.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :album_id %>
+    <%= form.text_field :album_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": photo.errors[:album_id].none?, "border-red-400 focus:outline-red-600": photo.errors[:album_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :by_line %>
+    <%= form.text_field :by_line, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": photo.errors[:by_line].none?, "border-red-400 focus:outline-red-600": photo.errors[:by_line].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :copyright_reference %>
+    <%= form.text_field :copyright_reference, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": photo.errors[:copyright_reference].none?, "border-red-400 focus:outline-red-600": photo.errors[:copyright_reference].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :date_description %>
+    <%= form.text_field :date_description, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": photo.errors[:date_description].none?, "border-red-400 focus:outline-red-600": photo.errors[:date_description].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :external_id %>
+    <%= form.number_field :external_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": photo.errors[:external_id].none?, "border-red-400 focus:outline-red-600": photo.errors[:external_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :photographer_id %>
+    <%= form.number_field :photographer_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": photo.errors[:photographer_id].none?, "border-red-400 focus:outline-red-600": photo.errors[:photographer_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :position %>
+    <%= form.number_field :position, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": photo.errors[:position].none?, "border-red-400 focus:outline-red-600": photo.errors[:position].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :published_at %>
+    <%= form.datetime_field :published_at, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": photo.errors[:published_at].none?, "border-red-400 focus:outline-red-600": photo.errors[:published_at].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :published_by_id %>
+    <%= form.number_field :published_by_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": photo.errors[:published_by_id].none?, "border-red-400 focus:outline-red-600": photo.errors[:published_by_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :source_filename %>
+    <%= form.text_field :source_filename, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": photo.errors[:source_filename].none?, "border-red-400 focus:outline-red-600": photo.errors[:source_filename].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :title %>
+    <%= form.text_field :title, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": photo.errors[:title].none?, "border-red-400 focus:outline-red-600": photo.errors[:title].any?}] %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+<% end %>
