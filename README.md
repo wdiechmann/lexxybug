@@ -5,7 +5,22 @@ application up and running.
 
 This particular repo is, however, for testing a particular use case only - so not much here!
 
-## Adding Photo Resource**
+**Install ActionText**
+albums % rails action_text:install
+      append  app/javascript/application.js
+   unchanged  config/importmap.rb
+      append  app/javascript/application.js
+   unchanged  config/importmap.rb
+      create  app/assets/stylesheets/actiontext.css
+      create  app/views/active_storage/blobs/_blob.html.erb
+      create  app/views/layouts/action_text/contents/_content.html.erb
+       rails  railties:install:migrations FROM=active_storage,action_text
+Copied migration 20260128123816_create_active_storage_tables.active_storage.rb from active_storage
+Copied migration 20260128123817_create_action_text_tables.action_text.rb from action_text
+      invoke  test_unit
+      create    test/fixtures/action_text/rich_texts.yml
+      
+**Adding Photo Resource**
 √ albums % rails g scaffold Photo album:references by_line:string copyright_reference:string date_description:string external_id:integer photographer_id:integer position:integer published_at:datetime published_by_id:integer source_filename:string title:string 
       invoke  active_record
       create    db/migrate/20260128123108_create_photos.rb
@@ -35,8 +50,8 @@ This particular repo is, however, for testing a particular use case only - so no
       create      app/views/photos/index.json.jbuilder
       create      app/views/photos/show.json.jbuilder
       create      app/views/photos/_photo.json.jbuilder
-      
-** Adding Album Resource**
+
+**Adding Album Resource**
 √ lexxybug % rails g scaffold album ancestry ancestry_depth:integer cover_photo_id:integer external_id:integer header_format header_html:text hidden_to_public:boolean position:integer slug tenant_id:integer title view_type
       invoke  active_record
       create    db/migrate/20260128114807_create_albums.rb
