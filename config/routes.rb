@@ -1,6 +1,16 @@
 Rails.application.routes.draw do
   resources :photos
-  resources :albums
+  resources :albums do
+    resources :photos do
+      collection do
+        get :new_multiple
+        post :bulk_upload
+      end
+      member do
+        patch :move
+      end
+    end
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

@@ -8,6 +8,18 @@ class AlbumsController < ApplicationController
 
   # GET /albums/1 or /albums/1.json
   def show
+    # Show all photos to authenticated users, only published to public
+    # photos_scope = user_signed_in? ? @album.photos : @album.photos.published
+    photos_scope = @album.photos
+    @pagy, @photos = pagy(photos_scope.order(:position), items: 20)
+
+    # Paginate subalbums (always paginate even if empty for consistent behavior)
+    @subalbums_pagy, @subalbums = pagy(@album.children.ordered, items: 20, page_param: :subalbums_page)
+
+    respond_to do |format|
+      format.html
+      format.turbo_stream
+    end
   end
 
   # GET /albums/new

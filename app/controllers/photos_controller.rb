@@ -1,5 +1,6 @@
 class PhotosController < ApplicationController
-  before_action :set_photo, only: %i[ show edit update destroy ]
+  before_action :set_album
+  before_action :set_photo, only: [ :show, :edit, :update, :destroy, :move ]
 
   # GET /photos or /photos.json
   def index
@@ -12,7 +13,7 @@ class PhotosController < ApplicationController
 
   # GET /photos/new
   def new
-    @photo = Photo.new
+    @photo = @album.photos.build
   end
 
   # GET /photos/1/edit
@@ -57,10 +58,26 @@ class PhotosController < ApplicationController
     end
   end
 
+
+  def move
+    direction = params[:direction]
+    if direction == "up"
+      @photo.move_higher
+    elsif direction == "down"
+      @photo.move_lower
+    end
+    redirect_to album_path_for_tenant(@album)
+  end
   private
     # Use callbacks to share common setup or constraints between actions.
+
+    def set_album
+      album_id = params[:album_id]
+      @album = Album.find(album_id)
+    end
+
     def set_photo
-      @photo = Photo.find(params.expect(:id))
+      @photo = @album.photos.find(params[:id])
     end
 
     # Only allow a list of trusted parameters through.
