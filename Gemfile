@@ -88,4 +88,4 @@ gem "pagy", "~> 9.0"
 gem "paper_trail"
 
 # Customizable rich text editor
-gem "lexxy", "~> 0.7.0.beta"
+gem "lexxy", "~> 0.7.4.beta"
