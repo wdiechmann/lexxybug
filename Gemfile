@@ -82,7 +82,7 @@ gem "acts_as_list"
 gem "csv"
 
 # Pagination
-gem "pagy", "~> 9.0"
+gem "pagy", "~> 43.2"
 
 # Version tracking and audit trail
 gem "paper_trail"
